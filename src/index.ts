@@ -86,7 +86,7 @@ export async function findCourtIdsByName(
     const courtRegexes = compiledRegexes[court.id] || [];
     for (const pcreRegex of courtRegexes) {
       try {
-        const testResult = pcreRegex.test(normalizedInput);
+        const testResult = pcreRegex.test(normalizedInput, 0);
         
         if (testResult) {
           matches.push({

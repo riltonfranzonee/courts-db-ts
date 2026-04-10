@@ -45,6 +45,12 @@ describe('Courts DB TypeScript', () => {
     expect(results).toContain('prapp');
   });
 
+  test('should resolve ambiguous district names without throwing', async () => {
+    const results = await findCourt('District of Massachusetts');
+    expect(results).toContain('mad');
+    expect(results).toContain('mab');
+  });
+
   test('should filter by location', async () => {
     const results = await findCourt('Calhoun County Circuit Court', { location: 'Florida' });
     expect(results).toBeDefined();
